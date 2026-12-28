@@ -221,7 +221,7 @@ const db={collection:()=>({onSnapshot:(f,e)=>{(async()=>{try{D=await linhas();cb
 self.claude={use:async n=>{if(n==='db'){await pronto;return db}if(n==='user')return{id:()=>pronto};return null}};
 if(sb)sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT'||(uid&&s&&s.user.id!==uid))location.reload()});
 $('lgf').onsubmit=async e=>{e.preventDefault();if(!sb)return;const b=e.target.querySelector('button');b.disabled=true;$('lgm').textContent='';const{error}=await sb.auth.signInWithPassword({email:$('lge').value.trim(),password:$('lgs').value}).catch(error=>({error}));if(!error){location.reload();return}b.disabled=false;$('lgs').value='';$('lgm').textContent=/invalid login/i.test(error.message)?'E-mail ou senha incorretos.':/not confirmed/i.test(error.message)?'Confirme seu e-mail pelo link que você recebeu do StudyBy.':'Não consegui entrar agora. Tente de novo.'};
-$('sai').onclick=()=>sb&&sb.auth.signOut();
+$('sai').onclick=()=>sb&&sb.auth.signOut({scope:'local'});
 $('imp').onchange=async()=>{const f=$('imp').files[0],m=$('ctm');$('imp').value='';if(!f||!uid)return;try{const j=JSON.parse(await f.text());if(j.app!=='holograma'||!j.docs)throw 0;const l=Object.entries(j.docs).filter(([k,v])=>ID.test(k)&&v&&typeof v==='object'&&!(k in D));if(!l.length){m.textContent='Esses dados já estão aqui.';return}m.textContent='Trazendo…';ok(await sb.from('docs').upsert(l.map(([k,v])=>({user_id:uid,id:PX+k,data:v,updated_at:new Date().toISOString()}))));for(const[k,v]of l)D[k]=v;avisa();m.textContent=l.length+' registros trazidos.'}catch(e){m.textContent='Não consegui trazer esse arquivo. Nada foi apagado.'}};
 }</script>
 <script>{
